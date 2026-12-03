@@ -39,32 +39,36 @@ c_errors = abs(PI - approximations_c);
 n1pc = table(Nvals', approximations_c, c_errors, 'VariableNames', {'N', 'Approximation of pi: y_N', 'Absolute Error: |pi - y_N|'})
 
 % ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ start 1d ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ %
-tiledlayout(1,2);
 
 % matrix of all log values
-nexttile;
+figure(1);
+hold on;
 mloglog = [ log(Nvals)' (log(approximations_b)) (log(approximations_c))];
 
 % plot loglog
-plot(mloglog(:, 1), mloglog(:, 2), "-", mloglog(:, 1), mloglog(:, 3), "-");
+b = plot(mloglog(:, 1), mloglog(:, 2), "m-");       % b approximations
+c = plot(mloglog(:, 1), mloglog(:, 3), "b-");       % c approximations
+p = yline(log(PI), "r--");                          % log(PI)
 
 xlabel("log of number of terms in truncated sum");
 ylabel("log of \pi approximations");
 title("Approximations vs. Number of terms (loglog)");
 
-leg = legend("part (b) approximations", "part (c) approximations");
+leg = legend([b, c, p] ,"part (b) approximations", "part (c) approximations", "log(\pi)");
 leg.FontSize = 14;
+hold off;
 
-
-% plot semilog (only log )
-
-%% fix this: log the nvalues
-nexttile;
-plot(mloglog(:, 1), approximations_b', "-", mloglog(:, 1), approximations_c', "-");
+% plot semilog (only log approximations)
+figure(2);
+hold on;
+bsem = plot(Nvals', mloglog(:, 2), "m-");           % b approximations
+csem = plot(Nvals', mloglog(:, 3), "b-");           % c approximations
+p = yline(log(PI), "r--");                          % log(PI)
 
 xlabel("Number of terms in truncated sum");
 ylabel("log of \pi approximations");
 title("Approximations vs. Number of terms (semilog)");
 
-leg = legend("part (b) approximations", "part (c) approximations");
+leg = legend([bsem, csem, p] ,"part (b) approximations", "part (c) approximations", "log(\pi)");
 leg.FontSize = 14;
+hold off;
